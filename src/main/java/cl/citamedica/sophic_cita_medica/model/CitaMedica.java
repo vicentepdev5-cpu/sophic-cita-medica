@@ -1,5 +1,7 @@
 package cl.citamedica.sophic_cita_medica.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,11 +32,19 @@ public class CitaMedica {
 
     @Column
     @NotNull(message = "El campo no puede estar vacio")
+    private Integer cliente_id;
+
+    @Column
+    @NotNull(message = "El campo no puede estar vacio")
     private Integer medico_id;
 
     @Column
-    @NotBlank(message = "El campo no puede estar vacio")
-    private String fechaHora;
+    @NotNull(message = "El campo no puede estar vacio")
+    private Integer bloqueId;
+
+    @Column
+    @NotNull(message = "El campo no puede estar vacio")
+    private LocalDate fecha;
 
     @Column
     @NotBlank(message = "El campo no puede estar vacio")

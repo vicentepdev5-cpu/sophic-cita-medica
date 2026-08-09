@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-//IMPORT PARA LOS STATUS
 import org.springframework.http.HttpStatus;
 
 import cl.citamedica.sophic_cita_medica.model.CitaMedica;
@@ -44,16 +43,21 @@ public class CitaMedicaController {
         
     }
 
+    // Se modifico el metodo segun la nueva regla de negocio del DTO
+    // Se cambio el ResponseEntity <CitaMedica> por <?> que significa que la respuesta puede ser flexible: si sale bien devuelve la cita, sino, 1 string con el mensaje
     @PostMapping("/citasMedicas")
     @ResponseBody
-    public ResponseEntity <CitaMedica> crearUnaCitaMedica(@RequestHeader ("X-Rol-Empleado") String rol, @RequestBody CitaMedica nuevCitaMedica){
+    public ResponseEntity <?> crearUnaCitaMedica(@RequestHeader ("X-Rol-Empleado") String rol, @RequestBody CitaMedica nuevaCitaMedica){
         if(!rol.equals("1") && !rol.equals("2")){
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build(); //Retorna codigo 403 por falta de permisos
         }
 
         try{
-            CitaMedica citaMedicaGuardada = citaMedicaSer.guardarUnaCitaMedica(nuevCitaMedica);
+            CitaMedica citaMedicaGuardada = citaMedicaSer.guardarUnaCitaMedicaConDTO(nuevaCitaMedica);
             return ResponseEntity.ok(citaMedicaGuardada); //Retorna codigo 200 que significa que salio todo bien
+            
+        }catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
 
         }catch (Exception e){
             return ResponseEntity.internalServerError().build(); //Retorna codigo 500 si falla la petición
